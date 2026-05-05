@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden Plan — Plots 210 & 211, Issaquah</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4efe4;
+    --paper: #faf6ec;
+    --ink: #2a2620;
+    --ink-soft: #5a5246;
+    --rule: #d8cfb8;
+    --leaf: #5a7a3a;
+    --leaf-deep: #3d5424;
+    --leaf-light: #8aa860;
+    --tomato: #b8482e;
+    --tomato-deep: #8a3220;
+    --earth: #a87a3d;
+    --earth-deep: #7d5826;
+    --sky: #6a8aa8;
+    --sun: #d49c2e;
+    --plum: #6b4264;
+    --shadow: rgba(60, 45, 25, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(168, 122, 61, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(90, 122, 58, 0.05) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 60px 48px 80px;
+    background: var(--paper);
+    box-shadow: 0 0 80px var(--shadow);
+    position: relative;
+  }
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--leaf-deep) 0%, var(--leaf) 25%, var(--earth) 50%, var(--tomato) 75%, var(--sun) 100%);
+  }
+
+  /* Header */
+  .masthead {
+    text-align: center;
+    padding: 30px 0 50px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 64px);
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144;
+    margin-bottom: 14px;
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--leaf-deep);
+  }
+  .subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .meta {
+    display: inline-flex;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    margin-top: 8px;
+  }
+  .meta span::before {
+    content: '◇';
+    color: var(--leaf);
+    margin-right: 8px;
+  }
+
+  /* Section headings */
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32px;
+    color: var(--leaf-deep);
+    margin: 56px 0 24px;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 72;
+    position: relative;
+    padding-left: 24px;
+  }
+  h2::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    width: 12px;
+    height: 1px;
+    background: var(--leaf);
+  }
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ink);
+    margin: 32px 0 14px;
+    letter-spacing: -0.005em;
+  }
+  h4 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--earth-deep);
+    margin: 24px 0 12px;
+  }
+
+  p { margin-bottom: 14px; color: var(--ink); }
+  p.lead {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+  }
+  strong { font-weight: 600; color: var(--ink); }
+  em { font-style: italic; }
+
+  /* Lists */
+  ul { list-style: none; padding-left: 0; margin: 0 0 20px; }
+  ul li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+  ul li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 12px;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--leaf);
+    border-radius: 2px 6px 2px 6px;
+    transform: rotate(45deg);
+  }
+
+  /* Callout boxes */
+  .callout {
+    background: rgba(212, 156, 46, 0.08);
+    border-left: 3px solid var(--sun);
+    padding: 18px 22px;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+  .callout.warn {
+    background: rgba(184, 72, 46, 0.06);
+    border-left-color: var(--tomato);
+  }
+  .callout.tip {
+    background: rgba(90, 122, 58, 0.07);
+    border-left-color: var(--leaf);
+  }
+  .callout-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--earth-deep);
+  }
+  .callout.warn .callout-label { color: var(--tomato-deep); }
+  .callout.tip .callout-label { color: var(--leaf-deep); }
+
+  /* Tables */
+  .table-wrap {
+    margin: 20px 0 32px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead {
+    background: rgba(90, 122, 58, 0.1);
+  }
+  th {
+    text-align: left;
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--leaf-deep);
+    border-bottom: 1px solid var(--rule);
+  }
+  td {
+    padding: 12px 16px;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(216, 207, 184, 0.5);
+    line-height: 1.5;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: rgba(244, 239, 228, 0.5); }
+  td:first-child {
+    font-weight: 500;
+    color: var(--ink);
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+  }
+
+  /* Diagrams */
+  .diagram-frame {
+    background: #fefcf6;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+    margin: 28px 0;
+    position: relative;
+  }
+  .diagram-frame::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid rgba(216, 207, 184, 0.5);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .diagram-caption {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    color: var(--ink-soft);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(216, 207, 184, 0.6);
+  }
+  svg { display: block; max-width: 100%; height: auto; }
+
+  /* Compass */
+  .compass {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* TOC */
+  .toc {
+    background: rgba(90, 122, 58, 0.06);
+    border: 1px solid rgba(90, 122, 58, 0.2);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin: 0 0 50px;
+    columns: 2;
+    column-gap: 36px;
+  }
+  .toc h4 {
+    margin-top: 0;
+    column-span: all;
+    margin-bottom: 14px;
+  }
+  .toc a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 5px 0;
+    border-bottom: 1px dotted transparent;
+    transition: all 0.15s;
+    break-inside: avoid;
+  }
+  .toc a:hover {
+    color: var(--leaf-deep);
+    border-bottom-color: var(--leaf);
+    padding-left: 4px;
+  }
+  .toc a span {
+    color: var(--earth);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    margin-right: 8px;
+  }
+
+  /* Stat strip */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--leaf-deep);
+    font-variation-settings: "opsz" 72;
+  }
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  /* Print */
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; max-width: 100%; padding: 20px; }
+    h2 { page-break-after: avoid; }
+    .diagram-frame, .table-wrap, .callout { page-break-inside: avoid; }
+  }
+  @media (max-width: 700px) {
+    .page { padding: 32px 20px 60px; }
+    .toc { columns: 1; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    h2 { font-size: 26px; }
+    .meta { flex-direction: column; gap: 6px; }
+  }
+
+  /* Decorative leaf flourish */
+  .flourish {
+    text-align: center;
+    margin: 40px 0;
+    color: var(--leaf);
+    opacity: 0.5;
+    font-size: 18px;
+    letter-spacing: 1em;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-align: center;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">A planting plan for the season ahead</div>
+    <h1 class="title">The <em>Garden</em> Plan</h1>
+    <div class="subtitle">Plots 210 &amp; 211 — a season's worth of tomatoes, peppers, and good things to eat</div>
+    <div class="meta">
+      <span>Issaquah, Washington</span>
+      <span>USDA Zone 8b</span>
+      <span>Two 8' × 3.5' plots</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <h4>Contents</h4>
+    <a href="#overview"><span>i.</span> Overview</a>
+    <a href="#layout"><span>ii.</span> Layout strategy</a>
+    <a href="#plot-map"><span>iii.</span> Plot map</a>
+    <a href="#side-view"><span>iv.</span> Height profile</a>
+    <a href="#planting-list"><span>v.</span> Full planting list</a>
+    <a href="#calendar"><span>vi.</span> Calendar</a>
+    <a href="#varieties"><span>vii.</span> Variety picks</a>
+    <a href="#arch"><span>viii.</span> The pea arch</a>
+    <a href="#care"><span>ix.</span> PNW care tips</a>
+    <a href="#checklist"><span>x.</span> Setup checklist</a>
+  </nav>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <p class="lead">Two long, narrow plots running east to west, with pavers between them and a chain link fence on the east end. The strategy: tall plants south, short plants north, vertical growing wherever possible.</p>
+
+    <p>Plot 210 sits to the north, with a neighboring gardener's plot (209) directly above it. Plot 211 sits to the south. Sunlight in the Pacific Northwest travels through the southern sky, so the south plot gets the strongest, longest light each day, and anything tall planted there won't shade neighbors. The east-end chain link fence becomes free vertical real estate for a cherry tomato. The pavers between plots host a pea-and-bean arch overhead, potato grow bags, and a small water table for play.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num">28</div><div class="stat-label">Plant types</div></div>
+      <div class="stat"><div class="stat-num">8b</div><div class="stat-label">Growing zone</div></div>
+      <div class="stat"><div class="stat-num">2</div><div class="stat-label">Crop swaps</div></div>
+      <div class="stat"><div class="stat-num">~Nov 1</div><div class="stat-label">First frost</div></div>
+    </div>
+  </section>
+
+  <section id="layout">
+    <h2>Layout strategy</h2>
+
+    <h3>Why this layout works</h3>
+    <ul>
+      <li>Sun travels through the southern sky, so plot 211 (south) gets the most direct light all day.</li>
+      <li>Tallest plants go on plot 211 — they cannot shade neighbor 209 from there.</li>
+      <li>Plot 210 stays low to medium (under ~3 ft) so neighbor 209 to the north never gets shaded.</li>
+      <li>The chain link fence on the east end is a free trellis for the cherry tomato.</li>
+      <li>Pavers between the plots do double duty: pea arch, potato bags, and the water play area.</li>
+      <li>Herbs sit near the path edge for easy harvest while cooking.</li>
+      <li>Quick-cycling crops (lettuce, radishes) are grouped on the west end of plot 210 for easy succession replanting.</li>
+    </ul>
+
+    <h3>Plot 210 (north plot) — low and medium plants</h3>
+    <p>From west end to east end:</p>
+    <ul>
+      <li>Lettuce + radish — cut-and-come-again zone</li>
+      <li>Lettuce + radish — second succession block</li>
+      <li>Kale, 2 plants</li>
+      <li>Bush beans, 6–8 plants</li>
+      <li>Leeks interplanted with carrots</li>
+      <li>Choricero peppers, 3–4 plants — warmest spot, near fence</li>
+      <li>Cherry tomato, 1 plant trained up the fence</li>
+    </ul>
+
+    <h3>Plot 211 (south plot) — tall and heat-loving plants</h3>
+    <p>From west end to east end:</p>
+    <ul>
+      <li>Zucchini, 1 plant</li>
+      <li>Delicata squash, trained <em>up</em> a vertical trellis</li>
+      <li>Basil, 4–6 plants</li>
+      <li>Oregano + thyme — perennial herb corner</li>
+      <li>Sauce tomatoes, 2 plants with marigolds at the base</li>
+      <li>Sauce tomato, 1 plant + extra marigolds</li>
+    </ul>
+
+    <h3>Pavers between plots</h3>
+    <ul>
+      <li>Pea arch overhead — sugar snap peas now, swap to pole beans in July</li>
+      <li>Potato grow bags (2–3 fabric pots, 10–15 gallon)</li>
+      <li>Water play table — partial shade under the arch is a bonus on hot days</li>
+    </ul>
+  </section>
+
+  <section id="plot-map">
+    <h2>Plot map</h2>
+    <p>A top-down view. North is up, sun travels south of the plots.</p>
+
+    <div class="diagram-frame">
+      <svg viewBox="0 0 860 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top-down plot map">
+        <defs>
+          <pattern id="paverP" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="#e8dfc8"/>
+            <line x1="0" y1="0" x2="20" y2="0" stroke="#c4b893" stroke-width="0.5"/>
+            <line x1="0" y1="0" x2="0" y2="20" stroke="#c4b893" stroke-width="0.5"/>
+          </pattern>
+          <pattern id="soilP" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+            <rect width="6" height="6" fill="#e8dfc6"/>
+            <circle cx="2" cy="2" r="0.5" fill="#a87a3d" opacity="0.4"/>
+            <circle cx="4" cy="4" r="0.5" fill="#7d5826" opacity="0.3"/>
+          </pattern>
+        </defs>
+
+        <!-- Compass -->
+        <g transform="translate(40, 50)">
+          <circle cx="0" cy="0" r="22" fill="#faf6ec" stroke="#a87a3d" stroke-width="1"/>
+          <path d="M 0 -18 L 5 0 L 0 18 L -5 0 Z" fill="#5a7a3a" opacity="0.4"/>
+          <path d="M 0 -18 L 5 0 L 0 0 Z" fill="#5a7a3a"/>
+          <text x="0" y="-26" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-style="italic" fill="#5a5246">N</text>
+        </g>
+
+        <!-- Sun arc indicator -->
+        <g transform="translate(820, 60)" opacity="0.6">
+          <circle cx="0" cy="0" r="14" fill="#d49c2e" opacity="0.3"/>
+          <circle cx="0" cy="0" r="8" fill="#d49c2e"/>
+          <text x="0" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="1.5" fill="#5a5246">SUN PATH</text>
+        </g>
+        <path d="M 800 80 Q 430 130 80 80" fill="none" stroke="#d49c2e" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.5"/>
+
+        <!-- Neighbor plot 209 -->
+        <g>
+          <rect x="100" y="100" width="660" height="40" fill="#e8e3d5" stroke="#a89e85" stroke-width="0.8" stroke-dasharray="4 3"/>
+          <text x="430" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" letter-spacing="2" fill="#7d7560">NEIGHBOR PLOT 209 — KEEP TALL PLANTS AWAY</text>
+        </g>
+
+        <!-- PLOT 210 (north) -->
+        <g>
+          <rect x="100" y="155" width="660" height="105" fill="url(#soilP)" stroke="#7d5826" stroke-width="1.5"/>
+          <text x="112" y="174" font-family="Fraunces, serif" font-style="italic" font-size="14" font-weight="500" fill="#3d2814">Plot 210 · north plot · low &amp; medium</text>
+
+          <!-- Lettuce 1 -->
+          <g transform="translate(115, 195)">
+            <rect width="78" height="55" rx="3" fill="#c8d6a8" stroke="#5a7a3a" stroke-width="0.8"/>
+            <text x="39" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#3d5424">Lettuce</text>
+            <text x="39" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#3d5424">+ radish</text>
+            <text x="39" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#5a7a3a" font-style="italic">cut &amp; come</text>
+          </g>
+
+          <!-- Lettuce 2 -->
+          <g transform="translate(198, 195)">
+            <rect width="78" height="55" rx="3" fill="#c8d6a8" stroke="#5a7a3a" stroke-width="0.8"/>
+            <text x="39" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#3d5424">Lettuce</text>
+            <text x="39" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#3d5424">+ radish</text>
+            <text x="39" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#5a7a3a" font-style="italic">succession</text>
+          </g>
+
+          <!-- Kale -->
+          <g transform="translate(281, 195)">
+            <rect width="62" height="55" rx="3" fill="#a8c088" stroke="#3d5424" stroke-width="0.8"/>
+            <text x="31" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1f2d10">Kale</text>
+            <text x="31" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#1f2d10">×2</text>
+          </g>
+
+          <!-- Bush beans -->
+          <g transform="translate(348, 195)">
+            <rect width="95" height="55" rx="3" fill="#b0c890" stroke="#5a7a3a" stroke-width="0.8"/>
+            <text x="47" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#2a3d12">Bush beans</text>
+            <text x="47" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#2a3d12">6–8 plants</text>
+            <text x="47" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#5a7a3a" font-style="italic">added</text>
+          </g>
+
+          <!-- Leeks + carrots -->
+          <g transform="translate(448, 195)">
+            <rect width="78" height="55" rx="3" fill="#c8b8d4" stroke="#6b4264" stroke-width="0.8"/>
+            <text x="39" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#3a1f3a">Leeks</text>
+            <text x="39" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#3a1f3a">+ carrots</text>
+            <text x="39" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#6b4264" font-style="italic">companions</text>
+          </g>
+
+          <!-- Peppers -->
+          <g transform="translate(531, 195)">
+            <rect width="98" height="55" rx="3" fill="#e8b878" stroke="#a87a3d" stroke-width="0.8"/>
+            <text x="49" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#5a3818">Choricero</text>
+            <text x="49" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a3818">peppers ×3-4</text>
+            <text x="49" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#7d5826" font-style="italic">warmest spot</text>
+          </g>
+
+          <!-- Cherry tomato -->
+          <g transform="translate(634, 195)">
+            <rect width="115" height="55" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.8"/>
+            <text x="57" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#5a1808">Cherry tomato</text>
+            <text x="57" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a1808">on fence</text>
+            <text x="57" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#8a3220" font-style="italic">Sungold</text>
+          </g>
+        </g>
+
+        <!-- PAVERS -->
+        <g>
+          <rect x="100" y="270" width="660" height="40" fill="url(#paverP)" stroke="#a89e85" stroke-width="1"/>
+          <!-- Arch ribs visualization -->
+          <path d="M 220 270 Q 240 255 260 270" fill="none" stroke="#5a7a3a" stroke-width="1.2" opacity="0.7"/>
+          <path d="M 320 270 Q 340 255 360 270" fill="none" stroke="#5a7a3a" stroke-width="1.2" opacity="0.7"/>
+          <path d="M 420 270 Q 440 255 460 270" fill="none" stroke="#5a7a3a" stroke-width="1.2" opacity="0.7"/>
+          <path d="M 520 270 Q 540 255 560 270" fill="none" stroke="#5a7a3a" stroke-width="1.2" opacity="0.7"/>
+          <text x="430" y="296" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5" fill="#5a4628">PAVERS · pea arch overhead · potato bags · water table</text>
+        </g>
+
+        <!-- PLOT 211 (south) -->
+        <g>
+          <rect x="100" y="320" width="660" height="105" fill="url(#soilP)" stroke="#7d5826" stroke-width="1.5"/>
+          <text x="112" y="339" font-family="Fraunces, serif" font-style="italic" font-size="14" font-weight="500" fill="#3d2814">Plot 211 · south plot · best sun · taller plants</text>
+
+          <!-- Zucchini -->
+          <g transform="translate(115, 360)">
+            <rect width="92" height="55" rx="3" fill="#e8b878" stroke="#a87a3d" stroke-width="0.8"/>
+            <text x="46" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#5a3818">Zucchini</text>
+            <text x="46" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a3818">×1 plant</text>
+          </g>
+
+          <!-- Delicata -->
+          <g transform="translate(212, 360)">
+            <rect width="92" height="55" rx="3" fill="#e8b878" stroke="#a87a3d" stroke-width="0.8"/>
+            <text x="46" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#5a3818">Delicata</text>
+            <text x="46" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a3818">on trellis</text>
+            <text x="46" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#7d5826" font-style="italic">vertical</text>
+          </g>
+
+          <!-- Basil -->
+          <g transform="translate(309, 360)">
+            <rect width="72" height="55" rx="3" fill="#b0c890" stroke="#5a7a3a" stroke-width="0.8"/>
+            <text x="36" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#2a3d12">Basil</text>
+            <text x="36" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#2a3d12">×4-6</text>
+          </g>
+
+          <!-- Oregano + thyme -->
+          <g transform="translate(386, 360)">
+            <rect width="72" height="55" rx="3" fill="#a8c4b8" stroke="#3d6450" stroke-width="0.8"/>
+            <text x="36" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1f3828">Oregano</text>
+            <text x="36" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#1f3828">+ thyme</text>
+            <text x="36" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#3d6450" font-style="italic">perennial</text>
+          </g>
+
+          <!-- Sauce tomato 1 -->
+          <g transform="translate(463, 360)">
+            <rect width="135" height="55" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.8"/>
+            <text x="67" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#5a1808">Sauce tomato ×2</text>
+            <text x="67" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a1808">San Marzano / Roma</text>
+            <text x="67" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#8a3220" font-style="italic">+ marigolds at base</text>
+          </g>
+
+          <!-- Sauce tomato 2 -->
+          <g transform="translate(603, 360)">
+            <rect width="146" height="55" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.8"/>
+            <text x="73" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#5a1808">Sauce tomato ×1</text>
+            <text x="73" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a1808">+ extra marigolds</text>
+            <text x="73" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#8a3220" font-style="italic">backup variety</text>
+          </g>
+        </g>
+
+        <!-- Fence -->
+        <g>
+          <line x1="765" y1="100" x2="765" y2="425" stroke="#7d7560" stroke-width="2" stroke-dasharray="6 2"/>
+          <line x1="770" y1="100" x2="770" y2="425" stroke="#7d7560" stroke-width="2" stroke-dasharray="6 2"/>
+          <text x="795" y="265" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5" fill="#5a5246" transform="rotate(-90, 795, 265)">CHAIN LINK FENCE · EAST</text>
+        </g>
+
+        <!-- W/E indicators -->
+        <text x="100" y="455" font-family="Inter, sans-serif" font-size="11" letter-spacing="2" fill="#5a5246">← WEST · open path</text>
+        <text x="760" y="455" text-anchor="end" font-family="Inter, sans-serif" font-size="11" letter-spacing="2" fill="#5a5246">EAST · fence →</text>
+
+        <!-- Legend -->
+        <g transform="translate(100, 490)">
+          <text x="0" y="0" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#5a4628">LEGEND</text>
+          <g transform="translate(0, 14)">
+            <rect width="14" height="14" fill="#c8d6a8" stroke="#5a7a3a" stroke-width="0.6"/>
+            <text x="20" y="11" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a">Greens / leafy</text>
+          </g>
+          <g transform="translate(140, 14)">
+            <rect width="14" height="14" fill="#e89878" stroke="#b8482e" stroke-width="0.6"/>
+            <text x="20" y="11" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a">Tomatoes</text>
+          </g>
+          <g transform="translate(255, 14)">
+            <rect width="14" height="14" fill="#e8b878" stroke="#a87a3d" stroke-width="0.6"/>
+            <text x="20" y="11" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a">Squash / peppers</text>
+          </g>
+          <g transform="translate(395, 14)">
+            <rect width="14" height="14" fill="#a8c4b8" stroke="#3d6450" stroke-width="0.6"/>
+            <text x="20" y="11" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a">Herbs</text>
+          </g>
+          <g transform="translate(485, 14)">
+            <rect width="14" height="14" fill="#c8b8d4" stroke="#6b4264" stroke-width="0.6"/>
+            <text x="20" y="11" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a">Alliums / roots</text>
+          </g>
+        </g>
+      </svg>
+      <div class="diagram-caption">Top-down view · plots run east–west · north is up · sun is south</div>
+    </div>
+  </section>
+
+  <section id="side-view">
+    <h2>Height profile</h2>
+    <p>A side view looking east. Heights step <em>up</em> as you move south, so neighbor plot 209 to the north never gets shaded.</p>
+
+    <div class="diagram-frame">
+      <svg viewBox="0 0 860 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side profile showing plant heights">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8d8a8" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#faf6ec" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Sky -->
+        <rect x="0" y="0" width="860" height="380" fill="url(#skyG)"/>
+
+        <!-- Sun -->
+        <g transform="translate(770, 70)">
+          <circle cx="0" cy="0" r="20" fill="#d49c2e" opacity="0.25"/>
+          <circle cx="0" cy="0" r="13" fill="#d49c2e"/>
+          <g stroke="#d49c2e" stroke-width="1.2" opacity="0.6">
+            <line x1="-22" y1="0" x2="-30" y2="0"/>
+            <line x1="22" y1="0" x2="30" y2="0"/>
+            <line x1="0" y1="-22" x2="0" y2="-30"/>
+            <line x1="-15" y1="-15" x2="-21" y2="-21"/>
+            <line x1="15" y1="-15" x2="21" y2="-21"/>
+          </g>
+        </g>
+        <path d="M 770 110 L 600 250" stroke="#d49c2e" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.5"/>
+        <path d="M 770 110 L 480 270" stroke="#d49c2e" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.4"/>
+        <path d="M 770 110 L 350 290" stroke="#d49c2e" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.3"/>
+        <text x="770" y="135" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="11" fill="#7d5826">south sky</text>
+
+        <!-- Ground -->
+        <line x1="40" y1="380" x2="820" y2="380" stroke="#7d5826" stroke-width="1.5"/>
+        <line x1="40" y1="383" x2="820" y2="383" stroke="#7d5826" stroke-width="0.5" opacity="0.5"/>
+
+        <!-- N/S labels -->
+        <text x="40" y="405" font-family="Inter, sans-serif" font-size="11" letter-spacing="2" fill="#5a5246">← NORTH · neighbor 209</text>
+        <text x="820" y="405" text-anchor="end" font-family="Inter, sans-serif" font-size="11" letter-spacing="2" fill="#5a5246">SOUTH · open / sun →</text>
+
+        <!-- Neighbor plot 209 (small) -->
+        <rect x="60" y="345" width="80" height="35" fill="#e8e3d5" stroke="#a89e85" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <text x="100" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#7d7560">Plot 209</text>
+
+        <!-- Plot 210 base -->
+        <rect x="160" y="350" width="200" height="30" fill="#c4a878" stroke="#7d5826" stroke-width="1"/>
+        <text x="260" y="370" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="12" fill="#3d2814">Plot 210</text>
+
+        <!-- Plot 210 plants - low to medium -->
+        <!-- Lettuce -->
+        <g>
+          <ellipse cx="180" cy="340" rx="14" ry="8" fill="#a8c088" opacity="0.8"/>
+          <ellipse cx="180" cy="335" rx="11" ry="6" fill="#c8d6a8" opacity="0.9"/>
+          <text x="180" y="328" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#3d5424">lettuce</text>
+        </g>
+        <!-- Kale -->
+        <g>
+          <rect x="208" y="305" width="6" height="40" fill="#5a7a3a"/>
+          <ellipse cx="200" cy="310" rx="10" ry="5" fill="#3d5424" opacity="0.9"/>
+          <ellipse cx="222" cy="305" rx="10" ry="5" fill="#3d5424" opacity="0.9"/>
+          <ellipse cx="211" cy="298" rx="11" ry="6" fill="#3d5424"/>
+          <text x="212" y="288" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#1f2d10">kale ~2ft</text>
+        </g>
+        <!-- Leeks -->
+        <g>
+          <line x1="248" y1="345" x2="248" y2="310" stroke="#c8b8d4" stroke-width="3"/>
+          <line x1="256" y1="345" x2="256" y2="305" stroke="#c8b8d4" stroke-width="3"/>
+          <line x1="264" y1="345" x2="264" y2="312" stroke="#c8b8d4" stroke-width="3"/>
+          <path d="M 246 310 L 240 295 M 248 310 L 252 290 M 250 310 L 256 297" stroke="#5a7a3a" stroke-width="1.3" fill="none"/>
+          <path d="M 254 305 L 248 285 M 256 305 L 260 282 M 258 305 L 264 290" stroke="#5a7a3a" stroke-width="1.3" fill="none"/>
+          <path d="M 262 312 L 258 295 M 264 312 L 268 290 M 266 312 L 272 295" stroke="#5a7a3a" stroke-width="1.3" fill="none"/>
+          <text x="256" y="278" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#3a1f3a">leeks</text>
+        </g>
+        <!-- Peppers -->
+        <g>
+          <rect x="298" y="280" width="4" height="65" fill="#5a7a3a"/>
+          <circle cx="290" cy="290" r="6" fill="#3d5424"/>
+          <circle cx="310" cy="285" r="6" fill="#3d5424"/>
+          <circle cx="295" cy="305" r="6" fill="#3d5424"/>
+          <circle cx="307" cy="310" r="6" fill="#3d5424"/>
+          <ellipse cx="294" cy="300" rx="3" ry="5" fill="#b8482e"/>
+          <ellipse cx="306" cy="295" rx="3" ry="5" fill="#b8482e"/>
+          <text x="300" y="270" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a1808">peppers ~3ft</text>
+        </g>
+        <!-- Cherry tomato (against fence on plot 210 east end) -->
+        <g>
+          <rect x="343" y="220" width="3" height="125" fill="#5a7a3a"/>
+          <circle cx="338" cy="240" r="4" fill="#3d5424"/>
+          <circle cx="348" cy="245" r="4" fill="#3d5424"/>
+          <circle cx="340" cy="260" r="4" fill="#3d5424"/>
+          <circle cx="350" cy="275" r="4" fill="#3d5424"/>
+          <circle cx="338" cy="290" r="3" fill="#e89878"/>
+          <circle cx="348" cy="295" r="3" fill="#e89878"/>
+          <circle cx="342" cy="310" r="3" fill="#b8482e"/>
+          <text x="345" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a1808">cherry ~5ft</text>
+        </g>
+
+        <!-- Pavers + arch -->
+        <rect x="368" y="358" width="100" height="22" fill="url(#paverP)" stroke="#a89e85" stroke-width="0.8"/>
+        <path d="M 372 358 Q 418 230 466 358" fill="none" stroke="#5a7a3a" stroke-width="2"/>
+        <circle cx="395" cy="285" r="3" fill="#5a7a3a"/>
+        <circle cx="418" cy="255" r="3" fill="#5a7a3a"/>
+        <circle cx="441" cy="285" r="3" fill="#5a7a3a"/>
+        <circle cx="408" cy="305" r="2.5" fill="#3d5424"/>
+        <circle cx="430" cy="305" r="2.5" fill="#3d5424"/>
+        <text x="418" y="245" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#3d5424">pea arch ~5ft</text>
+
+        <!-- Plot 211 base -->
+        <rect x="476" y="350" width="290" height="30" fill="#c4a878" stroke="#7d5826" stroke-width="1"/>
+        <text x="620" y="370" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="12" fill="#3d2814">Plot 211 — taller plants</text>
+
+        <!-- Plot 211 plants - tall -->
+        <!-- Zucchini -->
+        <g>
+          <ellipse cx="495" cy="340" rx="18" ry="7" fill="#5a7a3a" opacity="0.7"/>
+          <ellipse cx="500" cy="332" rx="15" ry="9" fill="#5a7a3a" opacity="0.9"/>
+          <ellipse cx="492" cy="326" rx="11" ry="7" fill="#3d5424"/>
+          <ellipse cx="510" cy="335" rx="3" ry="6" fill="#5a7a3a"/>
+          <text x="500" y="315" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#3d5424">zucchini ~2ft</text>
+        </g>
+        <!-- Delicata on trellis -->
+        <g>
+          <line x1="535" y1="225" x2="535" y2="345" stroke="#7d5826" stroke-width="1"/>
+          <line x1="565" y1="225" x2="565" y2="345" stroke="#7d5826" stroke-width="1"/>
+          <line x1="535" y1="240" x2="565" y2="240" stroke="#7d5826" stroke-width="0.5"/>
+          <line x1="535" y1="280" x2="565" y2="280" stroke="#7d5826" stroke-width="0.5"/>
+          <line x1="535" y1="320" x2="565" y2="320" stroke="#7d5826" stroke-width="0.5"/>
+          <path d="M 540 340 Q 560 320 545 290 Q 555 270 540 240" fill="none" stroke="#5a7a3a" stroke-width="1.5"/>
+          <ellipse cx="545" cy="260" rx="6" ry="3" fill="#3d5424"/>
+          <ellipse cx="555" cy="290" rx="6" ry="3" fill="#3d5424"/>
+          <ellipse cx="548" cy="320" rx="6" ry="3" fill="#3d5424"/>
+          <ellipse cx="550" cy="305" rx="5" ry="8" fill="#e8b878"/>
+          <text x="550" y="215" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a3818">delicata ~4ft</text>
+        </g>
+        <!-- Basil -->
+        <g>
+          <ellipse cx="600" cy="335" rx="12" ry="8" fill="#5a7a3a"/>
+          <ellipse cx="600" cy="328" rx="10" ry="6" fill="#3d5424"/>
+          <text x="600" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#3d5424">basil</text>
+        </g>
+        <!-- Sauce tomato -->
+        <g>
+          <rect x="643" y="180" width="4" height="170" fill="#5a7a3a"/>
+          <circle cx="635" cy="200" r="6" fill="#3d5424"/>
+          <circle cx="655" cy="195" r="6" fill="#3d5424"/>
+          <circle cx="640" cy="220" r="7" fill="#3d5424"/>
+          <circle cx="652" cy="240" r="6" fill="#3d5424"/>
+          <circle cx="638" cy="260" r="6" fill="#3d5424"/>
+          <circle cx="654" cy="280" r="6" fill="#3d5424"/>
+          <circle cx="640" cy="300" r="6" fill="#3d5424"/>
+          <circle cx="652" cy="320" r="6" fill="#3d5424"/>
+          <circle cx="635" cy="225" r="4" fill="#b8482e"/>
+          <circle cx="655" cy="245" r="4" fill="#b8482e"/>
+          <circle cx="640" cy="280" r="4" fill="#b8482e"/>
+          <circle cx="652" cy="300" r="4" fill="#e89878"/>
+          <text x="645" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a1808">sauce tomato ~6ft</text>
+        </g>
+        <!-- Sauce tomato 2 -->
+        <g>
+          <rect x="703" y="190" width="4" height="160" fill="#5a7a3a"/>
+          <circle cx="695" cy="210" r="6" fill="#3d5424"/>
+          <circle cx="715" cy="205" r="6" fill="#3d5424"/>
+          <circle cx="700" cy="230" r="7" fill="#3d5424"/>
+          <circle cx="712" cy="250" r="6" fill="#3d5424"/>
+          <circle cx="698" cy="270" r="6" fill="#3d5424"/>
+          <circle cx="714" cy="290" r="6" fill="#3d5424"/>
+          <circle cx="700" cy="310" r="6" fill="#3d5424"/>
+          <circle cx="712" cy="330" r="6" fill="#3d5424"/>
+          <circle cx="695" cy="235" r="4" fill="#b8482e"/>
+          <circle cx="715" cy="255" r="4" fill="#b8482e"/>
+          <circle cx="700" cy="295" r="4" fill="#e89878"/>
+          <text x="705" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a1808">tomato</text>
+        </g>
+
+        <!-- Fence -->
+        <g transform="translate(770, 0)">
+          <line x1="0" y1="180" x2="0" y2="380" stroke="#7d7560" stroke-width="2"/>
+          <line x1="-2" y1="200" x2="2" y2="200" stroke="#7d7560" stroke-width="0.6"/>
+          <line x1="-2" y1="240" x2="2" y2="240" stroke="#7d7560" stroke-width="0.6"/>
+          <line x1="-2" y1="280" x2="2" y2="280" stroke="#7d7560" stroke-width="0.6"/>
+          <line x1="-2" y1="320" x2="2" y2="320" stroke="#7d7560" stroke-width="0.6"/>
+          <text x="6" y="280" font-family="Inter, sans-serif" font-size="10" fill="#5a5246">fence</text>
+        </g>
+
+        <text x="430" y="450" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="13" fill="#5a5246">Heights step up toward the south — neighbor 209 to the north stays sunlit all day</text>
+      </svg>
+      <div class="diagram-caption">Side profile — heights step up moving south, away from neighbor plot 209</div>
+    </div>
+  </section>
+
+  <section id="planting-list">
+    <h2>Full planting list</h2>
+
+    <h3>Plants from starts</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plant</th><th>Variety</th><th>Quantity</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Sauce tomatoes</td><td>San Marzano or Roma; backup Stupice / Oregon Spring</td><td>3 plants</td><td>Plant after Memorial Day. PNW backup ripens earlier in cool summers.</td></tr>
+          <tr><td>Cherry tomato</td><td>Sungold or Sweet Million</td><td>1 plant</td><td>Train up chain link fence. After Memorial Day.</td></tr>
+          <tr><td>Sugar snap peas</td><td>Sugar Ann or Cascadia</td><td>6–8 plants</td><td>Plant now on arch. Pull in early July.</td></tr>
+          <tr><td>Pole beans</td><td>Fortex or Blue Lake</td><td>6–8 plants</td><td>Plant on arch in July when peas come out.</td></tr>
+          <tr><td>Bush beans</td><td>Provider or Contender</td><td>6–8 plants</td><td>Plant late May. Freezes well.</td></tr>
+          <tr><td>Choricero peppers</td><td>From your seeds — start indoors</td><td>3–4 plants</td><td>Needs heat. Plant out late May with row cover or Wall O' Water.</td></tr>
+          <tr><td>Kale</td><td>Lacinato (dinosaur) or Red Russian</td><td>2 plants</td><td>Harvests through winter.</td></tr>
+          <tr><td>Lettuce</td><td>Buttercrunch + oakleaf + red sails (mix)</td><td>Six-pack to start, replant often</td><td>Cut-and-come-again. Harvest at 4 inches.</td></tr>
+          <tr><td>Basil</td><td>Genovese</td><td>4–6 plants</td><td>Wait until soil is warm — late May at earliest.</td></tr>
+          <tr><td>Oregano</td><td>Greek oregano</td><td>1 plant</td><td>Perennial. Comes back each year.</td></tr>
+          <tr><td>Thyme</td><td>English thyme</td><td>1 plant</td><td>Perennial. Drought tolerant.</td></tr>
+          <tr><td>Zucchini</td><td>Costata Romanesco or Black Beauty</td><td>1 plant</td><td>One plant feeds a family. Trust me.</td></tr>
+          <tr><td>Delicata squash</td><td>Bush Delicata or Cornell's Bush</td><td>1–2 plants</td><td>Train up trellis. Cures and stores well.</td></tr>
+          <tr><td>Leeks</td><td>King Richard or Bandit</td><td>8–10 plants</td><td>Slow grower. Hill soil up around stems.</td></tr>
+          <tr><td>Potatoes</td><td>Yukon Gold + a fingerling like French</td><td>2–3 grow bags</td><td>In fabric pots on pavers. Hill soil as plants grow.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Direct-sow exceptions</h3>
+    <p>These don't transplant well, so seed them directly in the soil.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plant</th><th>Variety</th><th>Quantity</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Radishes</td><td>Cherry Belle or French Breakfast</td><td>Sow every 2 weeks</td><td>21–30 days seed to harvest. Tuck between slower crops.</td></tr>
+          <tr><td>Carrots</td><td>Nantes or Danvers</td><td>1 row interplanted with leeks</td><td>Direct sow only. Leeks repel carrot fly — classic companion.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Recommended additions</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plant</th><th>Variety</th><th>Quantity</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Bush beans</td><td>Already in plot 210</td><td>6–8 plants</td><td>Insanely productive. Kids love picking. Freezes well.</td></tr>
+          <tr><td>Marigolds</td><td>French marigold (Tagetes patula)</td><td>4–6 plants</td><td>Plant at tomato bases. Pest deterrent + cheery.</td></tr>
+          <tr><td>Chives</td><td>Common chives</td><td>1 clump</td><td>Perennial herb. Tuck near oregano / thyme.</td></tr>
+          <tr><td>Strawberries</td><td>Day-neutral (Albion, Seascape) or alpine</td><td>If space permits</td><td>Produces all summer, not just June.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <h2>Planting calendar</h2>
+    <p>A month-by-month view of when to plant, swap, and harvest. Frost-free dates in Issaquah are roughly mid-April through early November.</p>
+
+    <div class="diagram-frame">
+      <svg viewBox="0 0 860 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Month-by-month planting calendar">
+        <!-- Month columns -->
+        <g font-family="Fraunces, serif" font-style="italic" font-size="13" fill="#3d2814">
+          <text x="262" y="42" text-anchor="middle">May</text>
+          <text x="332" y="42" text-anchor="middle">Jun</text>
+          <text x="402" y="42" text-anchor="middle">Jul</text>
+          <text x="472" y="42" text-anchor="middle">Aug</text>
+          <text x="542" y="42" text-anchor="middle">Sep</text>
+          <text x="612" y="42" text-anchor="middle">Oct</text>
+          <text x="682" y="42" text-anchor="middle">Nov</text>
+          <text x="752" y="42" text-anchor="middle">Dec</text>
+        </g>
+
+        <!-- Month grid lines -->
+        <g stroke="#d8cfb8" stroke-width="0.5" stroke-dasharray="2 3">
+          <line x1="227" y1="55" x2="227" y2="640"/>
+          <line x1="297" y1="55" x2="297" y2="640"/>
+          <line x1="367" y1="55" x2="367" y2="640"/>
+          <line x1="437" y1="55" x2="437" y2="640"/>
+          <line x1="507" y1="55" x2="507" y2="640"/>
+          <line x1="577" y1="55" x2="577" y2="640"/>
+          <line x1="647" y1="55" x2="647" y2="640"/>
+          <line x1="717" y1="55" x2="717" y2="640"/>
+          <line x1="787" y1="55" x2="787" y2="640"/>
+        </g>
+
+        <!-- Frost line -->
+        <line x1="690" y1="55" x2="690" y2="640" stroke="#b8482e" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+        <text x="690" y="660" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5" fill="#b8482e">~FIRST FROST</text>
+
+        <!-- Helper rows -->
+        <g font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a">
+          <!-- Row 1: Sugar snap peas -->
+          <text x="220" y="80" text-anchor="end">Sugar snap peas</text>
+          <rect x="227" y="68" width="160" height="20" rx="3" fill="#c8d6a8" stroke="#5a7a3a" stroke-width="0.6"/>
+          <text x="307" y="82" text-anchor="middle" font-size="10" fill="#3d5424" font-style="italic">plant now → harvest June</text>
+
+          <!-- Pole beans -->
+          <text x="220" y="110" text-anchor="end">Pole beans (replace peas)</text>
+          <rect x="397" y="98" width="240" height="20" rx="3" fill="#a8c4b8" stroke="#3d6450" stroke-width="0.6"/>
+          <text x="517" y="112" text-anchor="middle" font-size="10" fill="#1f3828" font-style="italic">plant early Jul → harvest Aug-Oct</text>
+
+          <!-- Lettuce -->
+          <text x="220" y="140" text-anchor="end">Lettuce (succession)</text>
+          <rect x="227" y="128" width="160" height="20" rx="3" fill="#c8d6a8" stroke="#5a7a3a" stroke-width="0.6"/>
+          <rect x="395" y="128" width="60" height="20" rx="3" fill="#e8e3d5" stroke="#a89e85" stroke-width="0.6" stroke-dasharray="3 2"/>
+          <rect x="463" y="128" width="155" height="20" rx="3" fill="#c8d6a8" stroke="#5a7a3a" stroke-width="0.6"/>
+          <text x="425" y="142" text-anchor="middle" font-size="9" fill="#7d7560" font-style="italic">heat pause</text>
+
+          <!-- Radishes -->
+          <text x="220" y="170" text-anchor="end">Radishes (every 2 wks)</text>
+          <rect x="227" y="158" width="160" height="20" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.6"/>
+          <rect x="463" y="158" width="155" height="20" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.6"/>
+
+          <!-- Kale -->
+          <text x="220" y="200" text-anchor="end">Kale</text>
+          <rect x="227" y="188" width="465" height="20" rx="3" fill="#a8c088" stroke="#3d5424" stroke-width="0.6"/>
+          <text x="459" y="202" text-anchor="middle" font-size="10" fill="#1f2d10" font-style="italic">plant now → harvest through frost</text>
+
+          <!-- Choricero peppers -->
+          <text x="220" y="230" text-anchor="end">Choricero peppers</text>
+          <rect x="290" y="218" width="20" height="20" rx="3" fill="#e8b878" stroke="#a87a3d" stroke-width="0.6"/>
+          <rect x="313" y="218" width="280" height="20" rx="3" fill="#e8b878" stroke="#a87a3d" stroke-width="0.6"/>
+          <text x="300" y="232" text-anchor="middle" font-size="9" fill="#5a3818">out</text>
+          <text x="453" y="232" text-anchor="middle" font-size="10" fill="#5a3818" font-style="italic">harvest Aug-Oct, dry whole</text>
+
+          <!-- Sauce tomatoes -->
+          <text x="220" y="260" text-anchor="end">Sauce tomatoes</text>
+          <rect x="258" y="248" width="20" height="20" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.6"/>
+          <rect x="281" y="248" width="312" height="20" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.6"/>
+          <text x="268" y="262" text-anchor="middle" font-size="9" fill="#5a1808">in</text>
+          <text x="437" y="262" text-anchor="middle" font-size="10" fill="#5a1808" font-style="italic">harvest mid-Aug through Oct</text>
+
+          <!-- Cherry tomato -->
+          <text x="220" y="290" text-anchor="end">Cherry tomato</text>
+          <rect x="258" y="278" width="20" height="20" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.6"/>
+          <rect x="281" y="278" width="312" height="20" rx="3" fill="#e89878" stroke="#b8482e" stroke-width="0.6"/>
+          <text x="437" y="292" text-anchor="middle" font-size="10" fill="#5a1808" font-style="italic">harvest late Jul through Oct</text>
+
+          <!-- Zucchini -->
+          <text x="220" y="320" text-anchor="end">Zucchini</text>
+          <rect x="258" y="308" width="335" height="20" rx="3" fill="#e8b878" stroke="#a87a3d" stroke-width="0.6"/>
+          <text x="425" y="322" text-anchor="middle" font-size="10" fill="#5a3818" font-style="italic">harvest Jul through frost</text>
+
+          <!-- Delicata -->
+          <text x="220" y="350" text-anchor="end">Delicata squash</text>
+          <rect x="258" y="338" width="370" height="20" rx="3" fill="#e8b878" stroke="#a87a3d" stroke-width="0.6"/>
+          <text x="443" y="352" text-anchor="middle" font-size="10" fill="#5a3818" font-style="italic">vine all summer → harvest Sep-Oct</text>
+
+          <!-- Basil -->
+          <text x="220" y="380" text-anchor="end">Basil</text>
+          <rect x="258" y="368" width="280" height="20" rx="3" fill="#a8c088" stroke="#3d5424" stroke-width="0.6"/>
+          <text x="398" y="382" text-anchor="middle" font-size="10" fill="#1f2d10" font-style="italic">harvest weekly, pinch flowers</text>
+
+          <!-- Oregano + thyme -->
+          <text x="220" y="410" text-anchor="end">Oregano + thyme</text>
+          <rect x="227" y="398" width="465" height="20" rx="3" fill="#a8c4b8" stroke="#3d6450" stroke-width="0.6"/>
+          <text x="459" y="412" text-anchor="middle" font-size="10" fill="#1f3828" font-style="italic">perennial — harvest as needed</text>
+
+          <!-- Bush beans -->
+          <text x="220" y="440" text-anchor="end">Bush beans</text>
+          <rect x="227" y="428" width="280" height="20" rx="3" fill="#a8c4b8" stroke="#3d6450" stroke-width="0.6"/>
+          <text x="367" y="442" text-anchor="middle" font-size="10" fill="#1f3828" font-style="italic">harvest Jul-Sep</text>
+
+          <!-- Leeks + carrots -->
+          <text x="220" y="470" text-anchor="end">Leeks + carrots</text>
+          <rect x="227" y="458" width="465" height="20" rx="3" fill="#c8b8d4" stroke="#6b4264" stroke-width="0.6"/>
+          <text x="459" y="472" text-anchor="middle" font-size="10" fill="#3a1f3a" font-style="italic">slow grow → harvest fall / winter</text>
+
+          <!-- Potatoes -->
+          <text x="220" y="500" text-anchor="end">Potatoes (in bags)</text>
+          <rect x="227" y="488" width="280" height="20" rx="3" fill="#e8b878" stroke="#a87a3d" stroke-width="0.6"/>
+          <text x="367" y="502" text-anchor="middle" font-size="10" fill="#5a3818" font-style="italic">harvest Aug when foliage dies</text>
+        </g>
+
+        <!-- Key dates -->
+        <g transform="translate(50, 540)">
+          <text x="0" y="0" font-family="Fraunces, serif" font-style="italic" font-size="14" font-weight="500" fill="#3d2814">Key dates</text>
+          <line x1="0" y1="8" x2="80" y2="8" stroke="#5a7a3a" stroke-width="1"/>
+          <text x="0" y="28" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a"><tspan font-weight="600" fill="#3d5424">May (now):</tspan> plant cool-season starts; sow radishes &amp; carrots</text>
+          <text x="0" y="48" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a"><tspan font-weight="600" fill="#3d5424">Memorial Day weekend:</tspan> warm-season starts go out (tomato, pepper, basil, squash)</text>
+          <text x="0" y="68" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a"><tspan font-weight="600" fill="#3d5424">Early July:</tspan> pull peas, plant pole bean starts on the same arch</text>
+          <text x="0" y="88" font-family="Inter, sans-serif" font-size="11" fill="#3d3d3a"><tspan font-weight="600" fill="#3d5424">Mid-August:</tspan> pause lettuce, restart succession in early September</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">Each bar shows when a crop is in the ground or being harvested · frost ~Nov 1</div>
+    </div>
+
+    <h3>Month-by-month detail</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Month</th><th>Action</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>May (now)</td><td>Plant cool-season starts</td><td>Sugar snap peas on arch. Lettuce, kale, leeks, bush bean starts. Potato bags. Direct sow radishes & carrots. Set up trellises and arch <em>before</em> plants need them.</td></tr>
+          <tr><td>Late May</td><td>Warm-season starts go out</td><td>Around Memorial Day, plant tomatoes, peppers, basil, zucchini, delicata. Use Wall O' Water or row cover on peppers for first 2–3 weeks.</td></tr>
+          <tr><td>June</td><td>Maintenance + first harvests</td><td>Pinch tomato suckers weekly. Harvest peas, lettuce, radishes. Replant lettuce and radishes every 2 weeks. Side-dress tomatoes with compost when first fruits set.</td></tr>
+          <tr><td>Early July</td><td>Crop swap on arch</td><td>Pull spent pea vines (peas bolt at 75°F+). Plant pole bean starts on the same arch. Continue lettuce until heat shuts it down.</td></tr>
+          <tr><td>Mid-July to August</td><td>Peak harvest</td><td>Daily harvests of zucchini, beans, cherry tomatoes. Sauce tomatoes start ripening mid-August. Pause lettuce until cooler weather. Harvest potatoes when foliage yellows.</td></tr>
+          <tr><td>September</td><td>Fall succession</td><td>Restart lettuce and radishes. Choriceros reach peak ripeness — leave on plant until fully red, then dry whole. Sauce tomatoes peak.</td></tr>
+          <tr><td>October</td><td>Wind-down + final harvests</td><td>Harvest delicata when skin is hard and stem is corky. Pull green tomatoes before first frost (~Nov 1) and ripen indoors. Cut leeks as needed through winter.</td></tr>
+          <tr><td>November</td><td>Cleanup + cover</td><td>Clear spent plants. Mulch with leaves or straw. Kale and leeks stay in ground all winter. Oregano and thyme go dormant but return in spring.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="flourish">⁂ ⁂ ⁂</div>
+
+  <section id="varieties">
+    <h2>Variety picks — why these specifically</h2>
+
+    <h3>Tomatoes for the PNW</h3>
+    <ul>
+      <li><strong>San Marzano:</strong> classic Italian sauce tomato — meaty, low water content, intense flavor when cooked down.</li>
+      <li><strong>Roma:</strong> more reliable producer in cool summers, slightly less intense flavor than San Marzano.</li>
+      <li><strong>Stupice or Oregon Spring (backup):</strong> bred for short, cool seasons. Ripens in 55–65 days. Worth one plant as insurance against a cold June.</li>
+      <li><strong>Sungold:</strong> orange cherry tomato, widely considered the sweetest tomato of any kind. Cracks easily — pick promptly.</li>
+    </ul>
+
+    <h3>Choricero peppers</h3>
+    <p>These are the trickiest plant on your list for the PNW. Choriceros need a long, warm season (90+ days) and our nights stay cool. To succeed:</p>
+    <ul>
+      <li>Start indoors <em>now</em> from seed under lights, if you haven't already.</li>
+      <li>Don't transplant outside until nighttime temps are reliably above 55°F — usually late May or even early June.</li>
+      <li>Use a Wall O' Water or row cover for the first 2–3 weeks outdoors.</li>
+      <li>Plant in your warmest spot — east end of plot 210 against the fence is good (fence holds heat).</li>
+      <li>Black plastic mulch or dark stones around the base helps soil stay warm.</li>
+    </ul>
+
+    <h3>Squash strategy</h3>
+    <ul>
+      <li><strong>Zucchini:</strong> one plant. Costata Romanesco has a nutty flavor and the male flowers are excellent stuffed. Black Beauty is the classic, more productive choice.</li>
+      <li><strong>Delicata:</strong> train <em>up</em> a trellis instead of letting it sprawl — saves enormous space. Bush varieties stay compact.</li>
+    </ul>
+  </section>
+
+  <section id="arch">
+    <h2>The pea arch &amp; water table</h2>
+    <p>This is a great use of the paver space. A few practical notes:</p>
+
+    <ul>
+      <li>Build a simple arch from <strong>cattle panel + T-posts</strong> (4–6 ft tall, by far the easiest option), or PVC pipe + lattice if you want lighter weight.</li>
+      <li>The arch creates partial shade on the pavers — perfect for a water table on hot days.</li>
+      <li>Sugar snap peas grow fast and will cover the arch by mid-June.</li>
+      <li>Swap to pole beans in early July using the same structure — beans love heat and produce until October.</li>
+      <li>If your daughter is small, pick a cattle panel arch she can walk under. They're typically 6 ft at the apex when bent into an arch.</li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="callout-label">Pro tip</span>
+      A 16-foot cattle panel bent between two T-posts gives you a 6-foot-tall walk-through arch that'll last a decade. Home Depot or any feed store sells them for around $30.
+    </div>
+  </section>
+
+  <section id="care">
+    <h2>PNW-specific care tips</h2>
+    <ul>
+      <li>Water deeply but less often once plants are established — encourages deep roots.</li>
+      <li>Tomatoes: water at the base, not on leaves. Late blight is the #1 PNW tomato killer and spreads via wet leaves.</li>
+      <li>Mulch heavily after soil warms (mid-June) to retain moisture and suppress weeds.</li>
+      <li>Slugs are your other main enemy. Iron phosphate slug bait (Sluggo) is pet-safe and effective.</li>
+      <li>Don't fertilize tomatoes after fruit set — too much nitrogen makes leaves, not tomatoes.</li>
+      <li>Pinch tomato suckers (the shoots in the crotch between main stem and branch) weekly for indeterminate sauce varieties.</li>
+      <li>Harvest basil by pinching the top set of leaves above a leaf node — it makes the plant bush out.</li>
+      <li>Pull bolting lettuce immediately, replant in shadier spot during heat.</li>
+    </ul>
+
+    <div class="callout warn">
+      <span class="callout-label">Watch out</span>
+      Late blight can wipe out a tomato crop in days during a wet August. Keep foliage dry, water in the morning, and remove any spotted leaves immediately.
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2>Setup checklist</h2>
+    <p>Do these <em>before</em> the plants need them.</p>
+    <ul>
+      <li>Stake out tomato cages before planting tomatoes (5–6 ft tall, heavy duty).</li>
+      <li>Build pea arch over pavers.</li>
+      <li>Install delicata trellis on plot 211.</li>
+      <li>Train cherry tomato to fence — install soft ties.</li>
+      <li>Lay out drip line or soaker hose if available.</li>
+      <li>Top-dress both plots with 2 inches of compost.</li>
+      <li>Set up potato grow bags with bottom 6 inches of soil + seed potatoes, ready to hill up as plants grow.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Garden plan for plots 210 &amp; 211 · Issaquah, WA · Zone 8b · Grow well.
+  </footer>
+
+</div>
+</body>
+</html>
